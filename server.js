@@ -16,6 +16,7 @@ async function boot() {
   const r = await fetch(`${URL_}/storage/v1/object/${BUCKET}/_meta/items.json`, { headers: H }); if (r.ok) items = await r.json(); else if (r.status !== 400 && r.status !== 404) throw new Error('meta ' + r.status);
 }
 const saveMeta = () => sput('_meta/items.json', Buffer.from(JSON.stringify(items)), 'application/json');
+process.on('uncaughtException', e => console.error('uncaught', e.message)); process.on('unhandledRejection', e => console.error('unhandled', e && e.message));
 const app = express(); app.disable('x-powered-by'); app.use(cookieParser());
 app.get('/healthz', (q, s) => s.send('ok'));
 const authed = q => !PASS || tsafe(q.cookies.lib || '', sign('ok'));
@@ -46,7 +47,7 @@ app.get('/f/:id', async (q, s) => { if (!authed(q)) return s.status(401).send('l
   const dl = q.query.dl === '1', disp = `${dl ? 'attachment' : 'inline'}; filename*=UTF-8''${encodeURIComponent(it.name)}`;
   s.set({ 'Content-Type': it.mime, 'Content-Disposition': disp, 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=3600' });
   if (LOCAL) { const p = path.join(LDIR, it.key); return s.sendFile(p, { headers: { 'Content-Type': it.mime, 'Content-Disposition': disp } }) }
-  try { const h = { ...H }; if (q.headers.range) h.Range = q.headers.range; const r = await fetch(`${URL_}/storage/v1/object/${BUCKET}/${it.key}`, { headers: h }); if (!r.ok && r.status !== 206) return s.status(502).send('storage error');
-    s.status(r.status); for (const k of ['content-length', 'content-range']) if (r.headers.get(k)) s.set(k, r.headers.get(k)); Readable.fromWeb(r.body).on('error', () => s.destroy()).pipe(s); q.on('close', () => { try { r.body.cancel() } catch { } }) } catch (e) { s.status(502).send('storage error') } });
+  try { const h = { ...H }; if (q.headers.range) h.Range = q.headers.range; const ac = new AbortController(); s.on('close', () => ac.abort()); const r = await fetch(`${URL_}/storage/v1/object/${BUCKET}/${it.key}`, { headers: h, signal: ac.signal }); if (!r.ok && r.status !== 206) return s.status(502).send('storage error');
+    s.status(r.status); for (const k of ['content-length', 'content-range']) if (r.headers.get(k)) s.set(k, r.headers.get(k)); Readable.fromWeb(r.body).on('error', () => s.destroy()).pipe(s); } catch (e) { s.status(502).send('storage error') } });
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 boot().then(() => app.listen(process.env.PORT || 3000, () => console.log('library up', items.length, LOCAL ? 'local' : 'supabase'))).catch(e => { console.error('boot failed', e.message); process.exit(1) });
