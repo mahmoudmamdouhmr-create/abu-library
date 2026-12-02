@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مكتبتي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b3a8f'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24a5 5 0 0 0-5-5H16zM48 18H34a6 6 0 0 0-6 6v24a5 5 0 0 1 5-5h15z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#3b3a8f;--bl:#ecebfa;--bg:#f6f6fb;--line:#e4e3ef;--mut:#6c6b86;--ink:#1c1b33;--acc:#e8a33d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.5}
+button,input{font:inherit}
+.top{background:linear-gradient(135deg,#2d2c75,#3b3a8f);color:#fff;padding:22px 20px 70px}
+.top .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.top h1{margin:0;font-size:22px}.top small{opacity:.8;display:block;font-size:13px}.top .sp{flex:1}
+.out{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+.wrap{max-width:900px;margin:-48px auto 40px;padding:0 16px}
+.srch{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:0 6px 20px rgba(40,38,110,.10)}
+.srch input{flex:1;border:0;outline:0;padding:14px 0;background:none;min-width:0}
+.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0;padding-bottom:4px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;min-height:42px}
+.tab b{background:var(--bl);color:var(--b);border-radius:99px;padding:0 8px;font-size:13px}
+.tab.on{background:var(--b);color:#fff;border-color:var(--b)}.tab.on b{background:rgba(255,255,255,.22);color:#fff}
+.sec{margin:0 0 20px}.sec h2{font-size:17px;margin:18px 4px 10px;display:flex;align-items:center;gap:8px}.sec h2 span{color:var(--mut);font-size:14px;font-weight:400}
+.list{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--bl);color:var(--b);display:grid;place-items:center;flex:none}
+.ic.a{background:#fff3df;color:#b8741a}.ic.p{background:#fde8ec;color:#c4314b}
+.tx{flex:1;min-width:0}.tx b{display:block;font-weight:600;overflow-wrap:anywhere}.tx span{color:var(--mut);font-size:13px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px;display:inline-flex;gap:6px;align-items:center;color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--b);color:#fff;border-color:var(--b)}
+.acts{display:flex;gap:8px;flex:none}
+.empty{padding:34px;text-align:center;color:var(--mut)}
+.pl{position:fixed;inset:0;background:rgba(20,19,50,.7);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}.pl.on{display:flex}
+.pb{background:#fff;border-radius:16px;width:min(860px,100%);padding:14px;max-height:94vh;overflow:auto}
+.pb h3{margin:4px 4px 10px;font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pb video{width:100%;max-height:70vh;background:#000;border-radius:10px}.pb audio{width:100%}
+.lg{min-height:100vh;display:grid;place-items:center;padding:20px}.lgc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;width:min(380px,100%);box-shadow:0 10px 30px rgba(40,38,110,.12)}
+.lgc input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}.err{color:#c4314b;font-size:14px;min-height:20px}
+@media(max-width:560px){.row{flex-wrap:wrap}.acts{width:100%}.acts .btn{flex:1;justify-content:center}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={v:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg>',a:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',f:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg>'};
+const kind=m=>/^video/.test(m)?'v':/^audio/.test(m)?'a':/pdf|image/.test(m)?'p':'f';
+const sz=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const dt=s=>new Date(s).toLocaleDateString('en-GB');
+let D=null,cur='all',q='';
+async function init(){const r=await fetch('/api/items');if(r.status===401)return login();D=await r.json();draw()}
+function login(e){$('#app').innerHTML=`<div class="lg"><form class="lgc" id="lf"><div style="display:flex;gap:10px;align-items:center"><div class="logo" style="background:var(--b);color:#fff">${IC.f}</div><h1 style="margin:0;font-size:22px">مكتبتي</h1></div><input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password" autofocus><div class="err">${e||''}</div><button class="btn p" style="width:100%;justify-content:center">دخول</button></form></div>`;
+$('#lf').onsubmit=async ev=>{ev.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});r.ok?init():login('كلمة السر غير صحيحة')}}
+function draw(){const its=D.items.filter(i=>(cur==='all'||i.section===cur)&&(!q||(i.title+' '+(i.note||'')).toLowerCase().includes(q)));
+const cnt=id=>D.items.filter(i=>i.section===id).length;
+const secs=D.sections.filter(s=>cur==='all'||s.id===cur);
+$('#app').innerHTML=`<div class="top"><div class="in"><div class="logo">${IC.f}</div><div><h1>مكتبتي</h1><small>كل دروسي وملفاتي في مكان واحد</small></div><div class="sp"></div><button class="out" id="lo">خروج</button></div></div>
+<div class="wrap"><div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6c6b86" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="s" placeholder="ابحث في المكتبة" value="${esc(q)}"></div>
+<div class="tabs"><button class="tab ${cur==='all'?'on':''}" data-t="all">الكل <b>${D.items.length}</b></button>${D.sections.map(s=>`<button class="tab ${cur===s.id?'on':''}" data-t="${s.id}">${esc(s.name)} <b>${cnt(s.id)}</b></button>`).join('')}</div>
+${secs.map(s=>{const L=its.filter(i=>i.section===s.id);return `<div class="sec"><h2>${esc(s.name)} <span>${L.length}</span></h2><div class="list">${L.length?L.map(row).join(''):`<div class="empty">لا توجد ملفات بعد</div>`}</div></div>`}).join('')}</div>
+<div class="pl" id="pl"><div class="pb"><h3><span id="pt"></span><button class="btn" id="px">إغلاق</button></h3><div id="pm"></div></div></div>`;
+$('#lo').onclick=async()=>{await fetch('/api/logout',{method:'POST'});login()};
+const si=$('#s');si.oninput=()=>{q=si.value.trim().toLowerCase();const p=si.selectionStart;draw();const n=$('#s');n.focus();n.setSelectionRange(p,p)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.t;draw()});
+document.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>play(b.dataset.pl));
+$('#px').onclick=closeP;$('#pl').onclick=e=>{if(e.target.id==='pl')closeP()}}
+const row=i=>{const k=kind(i.mime);return `<div class="row"><div class="ic ${k==='a'?'a':k==='p'?'p':''}">${IC[k==='p'?'f':k]}</div><div class="tx"><b>${esc(i.title)}</b><span>${sz(i.size)} · ${dt(i.created)}${i.note?' · '+esc(i.note):''}</span></div><div class="acts">${k==='v'||k==='a'?`<button class="btn p" data-pl="${i.id}">${k==='v'?'تشغيل':'استماع'}</button>`:`<a class="btn p" target="_blank" href="/f/${i.id}">فتح</a>`}<a class="btn" href="/f/${i.id}?dl=1">تحميل</a></div></div>`};
+function play(id){const i=D.items.find(x=>x.id===id),k=kind(i.mime);$('#pt').textContent=i.title;$('#pm').innerHTML=k==='v'?`<video controls autoplay playsinline src="/f/${id}"></video>`:`<audio controls autoplay src="/f/${id}"></audio>`;$('#pl').classList.add('on')}
+function closeP(){$('#pm').innerHTML='';$('#pl').classList.remove('on')}
+init();
+</script></body></html>
