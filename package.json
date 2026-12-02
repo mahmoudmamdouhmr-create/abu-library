@@ -1,0 +1,1 @@
+{"name":"abu-library","version":"1.0.0","main":"server.js","dependencies":{"cookie-parser":"^1.4.7","express":"^5.3.0","multer":"^2.5.0"}}
